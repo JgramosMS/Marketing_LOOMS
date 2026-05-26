@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mkt BI IA v7 — Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Mkt BI IA · Dashboard</h1>
+        <p>Narradores, KPIs y reportes · Workflow n8n v7</p>
+      </div>
+      <div class="header-meta">
+        <span class="badge" id="version-badge">v7.0</span>
+        <span class="badge" id="status-badge">—</span>
+        <span class="badge">Actualizado: <span id="generated-at">—</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div id="load-error" class="error-banner" role="alert"></div>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="btn-refresh">Actualizar datos</button>
+      <button type="button" class="btn" id="btn-upload">Cargar JSON</button>
+      <input type="file" id="json-upload" class="file-input" accept=".json,application/json" />
+      <span style="font-size:0.75rem;color:var(--muted)">
+        Fuente: <code>/data/dashboard_payload.json</code> (generado por n8n)
+      </span>
+    </div>
+
+    <section class="health-banner">
+      <div class="health-score" id="health-score">—<span>/100</span></div>
+      <div class="health-detail">
+        <h2 id="health-label">Cargando…</h2>
+        <p id="health-reasons">—</p>
+        <p id="forecast-summary" style="margin-top:0.5rem;font-size:0.8rem;color:var(--muted)"></p>
+      </div>
+    </section>
+
+    <nav class="tabs main-tabs" aria-label="Secciones principales">
+      <button type="button" class="tab active" data-panel="panel-resumen">Resumen</button>
+      <button type="button" class="tab" data-panel="panel-narradores">Narradores</button>
+      <button type="button" class="tab" data-panel="panel-reportes">Reportes HTML</button>
+      <button type="button" class="tab" data-panel="panel-alertas">Alertas y acciones</button>
+    </nav>
+
+    <section id="panel-resumen" class="panel active">
+      <div id="kpi-grid" class="kpi-grid"></div>
+      <div class="card">
+        <h3>Volumen diario de leads</h3>
+        <div id="volume-chart"></div>
+      </div>
+    </section>
+
+    <section id="panel-narradores" class="panel">
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem">
+        Texto generado por los agentes IA del workflow. Cuando n8n publica en GitHub, también existen reportes HTML completos.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>📊 Ejecutivo</h3>
+          <div id="narrative-executive" class="narrative-content"></div>
+        </div>
+        <div class="card">
+          <h3>📋 Manager</h3>
+          <div id="narrative-manager" class="narrative-content"></div>
+        </div>
+        <div class="card">
+          <h3>🔬 Analista</h3>
+          <div id="narrative-analyst" class="narrative-content"></div>
+        </div>
+        <div class="card">
+          <h3>🎯 Operaciones</h3>
+          <div id="narrative-operations" class="narrative-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-reportes" class="panel">
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem">
+        Reportes premium generados por <strong>DocumentGenerator</strong> en n8n. Rutas esperadas:
+        <code>public/reports/reporte_*.html</code>
+      </p>
+      <div class="report-links" id="report-external-links"></div>
+      <nav class="tabs" id="report-audience-tabs" aria-label="Audiencia del reporte"></nav>
+      <div id="report-frame-error" class="error-banner">
+        Si el iframe está vacío, ejecuta el workflow o copia los HTML a <code>public/reports/</code>.
+      </div>
+      <div class="report-frame-wrap">
+        <iframe id="report-frame" class="report-frame" title="Reporte por audiencia"></iframe>
+      </div>
+    </section>
+
+    <section id="panel-alertas" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Alertas del sistema</h3>
+          <div id="alerts-list"></div>
+        </div>
+        <div class="card">
+          <h3>Acciones recomendadas</h3>
+          <div id="actions-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Mkt_BI_IA v7 · Compatible con Netlify · Repo destino: Gerion9/Marketing_LOOMS
+  </footer>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
