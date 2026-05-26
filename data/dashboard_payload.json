@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "generated_at": "2026-05-26T09:00:00.000Z",
+    "version": "7.0",
+    "execution_id": "exec_demo"
+  },
+  "system": {
+    "health_score": 78,
+    "status": {
+      "color": "amarillo",
+      "label": "Bajo presion",
+      "reasons": ["Conversion por debajo del umbral informativo"]
+    },
+    "alerts": [
+      {
+        "severity": "warning",
+        "title": "Conversion global en zona de atencion",
+        "impact": "2.4% vs objetivo informativo 3.0%"
+      },
+      {
+        "severity": "info",
+        "title": "Pipeline de narradores ejecutado",
+        "impact": "Datos de demostracion hasta la primera corrida de n8n"
+      }
+    ],
+    "actions": [
+      {
+        "urgency": "immediate",
+        "action": "Reforzar seguimiento en estados con mayor fuga",
+        "reason": "Revenue at Risk elevado en etapas tempranas",
+        "owner": "Supervisor CC",
+        "horizon": "Hoy"
+      },
+      {
+        "urgency": "this_week",
+        "action": "Revisar campanas con CPL WoW > 20%",
+        "reason": "Incremento de costo por lead",
+        "owner": "Marketing",
+        "horizon": "Esta semana"
+      }
+    ]
+  },
+  "kpis": [
+    { "value": "78/100", "label": "Health Score", "sub": "Bajo presion", "color": "" },
+    { "value": "12,450", "label": "Leads totales", "sub": "42 dias" },
+    { "value": "296", "label": "Promedio diario", "sub": "leads/dia" },
+    { "value": "-8%", "label": "Cambio semanal", "sub": "vs semana anterior", "color": "red" },
+    { "value": "2.4%", "label": "Conversion global", "sub": "entrada a cierre", "color": "red" },
+    { "value": "$4,200", "label": "Revenue at Risk", "sub": "en fugas del embudo", "color": "red" },
+    { "value": "$18", "label": "CPL implicito", "sub": "+12% WoW", "color": "red" }
+  ],
+  "forecast": {
+    "recommended_value": 310,
+    "method": "EMA + estacionalidad",
+    "mase": 0.82,
+    "confidence": "media",
+    "quality_label": "superior",
+    "changepoint": { "detected": false }
+  },
+  "funnel": {
+    "conversion_pct": 2.4,
+    "feeders": [
+      { "from": "PreClosed", "to": "Consult Booked", "count": 120 }
+    ],
+    "leaks": [
+      { "state": "New Lead", "lost": 450, "pct": 18 }
+    ]
+  },
+  "operations": {
+    "total_leads": 12450,
+    "avg_daily": 296,
+    "wow_change_pct": -8,
+    "peak_hour": 11,
+    "daily_volumes": [
+      { "date": "2026-05-20", "leads": 280 },
+      { "date": "2026-05-21", "leads": 305 },
+      { "date": "2026-05-22", "leads": 290 },
+      { "date": "2026-05-23", "leads": 275 },
+      { "date": "2026-05-24", "leads": 310 },
+      { "date": "2026-05-25", "leads": 298 }
+    ]
+  },
+  "investment": {
+    "total_spend": 224100,
+    "campaign_count": 8
+  },
+  "narratives": {
+    "executive": "## Resumen ejecutivo (demo)\n\nEl sistema reporta **78/100** en salud operativa. La conversion global es **2.4%**, por debajo del umbral informativo.\n\n**Recomendacion:** priorizar recuperacion en estados con mayor fuga y validar campanas con CPL en alza.",
+    "manager": "## Reporte supervisor (demo)\n\n**FEEDERS:** PreClosed aporta la ruta mas fuerte hacia cierre.\n\n**FUGAS:** New Lead concentra la mayor perdida.\n\n**Hoy:** reforzar contacto en primera hora pico (11:00).",
+    "analyst": "## Informe analista (demo)\n\n| Fuente | Registros |\n| --- | --- |\n| regresion | 12 |\n| ema | 8 |\n| markov | 156 |\n\nMASE **0.82** — modelo superior al baseline naive.",
+    "operations": "- Priorizar leads de las ultimas 24h antes de las 11:00\n- No superar 5 intentos sin respuesta\n- Escalar a supervisor si SLA > 15 min en primer contacto\n- Revisar lista de estados en fuga al cierre del turno\n- Registrar outcome en CRM antes del siguiente intento"
+  }
+}
